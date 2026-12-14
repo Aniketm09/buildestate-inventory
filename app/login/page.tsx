@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
@@ -16,7 +16,6 @@ import {
 
 export default function LoginPage() {
   const router = useRouter();
-  const supabase = createClient();
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -24,7 +23,7 @@ export default function LoginPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
-  async function handleLogin(e: React.FormEvent<HTMLFormElement>) {
+  async function handleLogin(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
 
     if (loading) return;
@@ -33,6 +32,8 @@ export default function LoginPage() {
     setLoading(true);
 
     try {
+      const supabase = createClient();
+
       const { data, error: loginError } =
         await supabase.auth.signInWithPassword({
           email: email.trim().toLowerCase(),
@@ -85,16 +86,16 @@ export default function LoginPage() {
     "w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-sm font-medium text-slate-900 placeholder:text-slate-400 outline-none transition focus:border-blue-600 focus:bg-white focus:ring-4 focus:ring-blue-600/10";
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-[#f3f6fb] px-3 py-5 sm:px-6 sm:py-8">
-
-      <div className="w-full max-w-5xl overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-[0_20px_70px_-30px_rgba(15,35,75,0.22)]">
+    <main className="flex min-h-dvh items-center justify-center bg-[#f3f6fb] px-3 py-5 sm:px-6 sm:py-8">
+      <div className="w-full max-w-xl overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_20px_70px_-30px_rgba(15,35,75,0.22)] sm:rounded-3xl">
 
         {/* Header */}
-        <header className="flex items-center justify-between border-b border-slate-100 px-5 py-4 sm:px-8">
-          <Link href="/" className="flex items-center gap-2.5">
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#173b70] text-white">
-              <Building2 size={21} />
+        <header className="flex flex-col gap-3 border-b border-slate-100 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+          <Link href="/login" className="flex items-center gap-2.5">
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#173b70] text-white">
+              <Building2 size={22} />
             </span>
+
             <span className="text-xl font-extrabold tracking-tight text-slate-900">
               BuildEstate<span className="text-blue-600">.</span>
             </span>
@@ -102,38 +103,46 @@ export default function LoginPage() {
 
           <p className="text-xs font-medium text-slate-500 sm:text-sm">
             New to BuildEstate?{" "}
-            <Link href="/register" className="font-bold text-blue-700 hover:underline">
+            <Link
+              href="/register"
+              className="font-bold text-blue-700 hover:underline"
+            >
               Create account
             </Link>
           </p>
         </header>
 
-        {/* Login content */}
-        <div className="mx-auto w-full max-w-md px-5 py-12 sm:px-8 sm:py-16">
+        {/* Login Content */}
+        <div className="mx-auto w-full max-w-md px-5 py-8 sm:px-8 sm:py-11">
 
-          <div className="mb-8 text-center">
+          {/* Heading */}
+          <div className="mb-7 text-center sm:mb-8">
             <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-50 text-blue-700">
-              <LockKeyhole size={27} />
+              <LockKeyhole size={26} />
             </span>
 
-            <p className="mt-5 text-xs font-bold uppercase tracking-[0.18em] text-blue-700">
+            <p className="mt-4 text-xs font-bold uppercase tracking-[0.18em] text-blue-700">
               Welcome Back
             </p>
 
-            <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-slate-950 sm:text-4xl">
+            <h1 className="mt-2 text-2xl font-extrabold leading-tight tracking-tight text-slate-950 sm:text-3xl">
               Sign in to BuildEstate
             </h1>
 
-            <p className="mt-3 text-sm leading-6 text-slate-500">
+            <p className="mx-auto mt-3 max-w-sm text-sm leading-6 text-slate-500">
               Enter your credentials to access your account and dashboard.
             </p>
           </div>
 
+          {/* Login Form */}
           <form onSubmit={handleLogin} className="space-y-5">
 
             {/* Email */}
             <div>
-              <label htmlFor="email" className="mb-2 block text-sm font-bold text-slate-800">
+              <label
+                htmlFor="email"
+                className="mb-2 block text-sm font-bold text-slate-800"
+              >
                 Email Address
               </label>
 
@@ -151,7 +160,10 @@ export default function LoginPage() {
 
             {/* Password */}
             <div>
-              <label htmlFor="password" className="mb-2 block text-sm font-bold text-slate-800">
+              <label
+                htmlFor="password"
+                className="mb-2 block text-sm font-bold text-slate-800"
+              >
                 Password
               </label>
 
@@ -170,49 +182,66 @@ export default function LoginPage() {
                 <button
                   type="button"
                   aria-label={showPassword ? "Hide password" : "Show password"}
-                  onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-blue-700"
+                  onClick={() => setShowPassword((prev) => !prev)}
+                  className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 transition hover:text-blue-700"
                 >
-                  {showPassword ? <EyeOff size={19} /> : <Eye size={19} />}
+                  {showPassword ? (
+                    <EyeOff size={19} />
+                  ) : (
+                    <Eye size={19} />
+                  )}
                 </button>
               </div>
             </div>
 
-            {/* Error */}
+            {/* Error Message */}
             {error && (
-              <div role="alert" className="rounded-xl border border-red-200 bg-red-50 p-3 text-sm font-medium text-red-700">
+              <div
+                role="alert"
+                className="rounded-xl border border-red-200 bg-red-50 p-3 text-sm font-medium text-red-700"
+              >
                 {error}
               </div>
             )}
 
-            {/* Submit */}
+            {/* Submit Button */}
             <button
               type="submit"
               disabled={loading}
-              className="group flex w-full items-center justify-center gap-2 rounded-xl bg-[#173b70] py-3.5 text-sm font-bold text-white shadow-md shadow-blue-900/10 transition hover:bg-blue-800 disabled:cursor-not-allowed disabled:opacity-60"
+              className="group flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#173b70] px-4 py-3.5 text-sm font-bold text-white shadow-md shadow-blue-900/10 transition hover:bg-blue-800 disabled:cursor-not-allowed disabled:opacity-60"
             >
               {loading ? "Signing In..." : "Sign In"}
+
               {!loading && (
-                <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
+                <ArrowRight
+                  size={18}
+                  className="transition-transform group-hover:translate-x-1"
+                />
               )}
             </button>
           </form>
 
+          {/* Register Link */}
           <div className="mt-7 border-t border-slate-100 pt-6 text-center">
-            <p className="text-sm text-slate-500">
+            <p className="text-sm leading-6 text-slate-500">
               Don't have an account?{" "}
-              <Link href="/register" className="font-bold text-blue-700 hover:underline">
+              <Link
+                href="/register"
+                className="font-bold text-blue-700 hover:underline"
+              >
                 Register Now
               </Link>
             </p>
           </div>
 
+          {/* Security */}
           <div className="mt-6 flex items-center justify-center gap-2 text-xs font-medium text-slate-400">
             <ShieldCheck size={15} />
             Secure account access
           </div>
         </div>
 
+        {/* Footer */}
         <footer className="border-t border-slate-100 bg-slate-50 px-5 py-3 text-center">
           <p className="text-xs text-slate-400">
             © 2026 BuildEstate. All rights reserved.
