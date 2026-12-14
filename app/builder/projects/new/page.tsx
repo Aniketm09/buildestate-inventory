@@ -11,7 +11,7 @@ import {
 
 import { createProject } from "./actions";
 
-// Allow this page to render at request time.
+// Allow request-time rendering
 export const instant = false;
 
 type NewProjectPageProps = {
@@ -214,6 +214,7 @@ export default async function NewProjectPage({
               >
                 <ImagePlus size={16} />
                 Cover Image URL
+
                 <span className="font-normal text-slate-400">
                   (Optional)
                 </span>
