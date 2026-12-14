@@ -148,9 +148,9 @@ export default async function BuyerDashboard() {
 
   return (
     <main className="min-h-screen bg-slate-50">
-      {/* NAVIGATION */}
-      <header className="border-b border-slate-200 bg-white">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
+      {/* RESPONSIVE NAVIGATION */}
+      <header className="sticky top-0 z-40 border-b border-slate-200 bg-white">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-6">
           <Link
             href="/buyer/dashboard"
             className="flex items-center gap-3"
@@ -159,12 +159,12 @@ export default async function BuyerDashboard() {
               B
             </div>
 
-            <span className="text-xl font-bold text-slate-950">
+            <span className="text-lg font-bold text-slate-950 sm:text-xl">
               BuildEstate
             </span>
           </Link>
 
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-2 sm:gap-3">
             <div className="hidden text-right sm:block">
               <p className="text-sm font-semibold text-slate-900">
                 {profile.full_name || "Buyer"}
@@ -175,17 +175,23 @@ export default async function BuyerDashboard() {
               </p>
             </div>
 
+            {/* ON HOLD BUTTON */}
             <Link
               href="/buyer/holds"
-              className="hidden rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-100 sm:block"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-sm font-semibold text-amber-800 transition hover:bg-amber-100"
             >
-              My Holds
+              <Clock3 size={16} />
+              <span>On Hold</span>
+              <span className="rounded-full bg-amber-200 px-1.5 text-xs">
+                {activeHolds}
+              </span>
             </Link>
 
+            {/* LOGOUT BUTTON */}
             <form action={logout}>
               <button
                 type="submit"
-                className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-100"
+                className="rounded-lg bg-slate-900 px-3 py-2 text-sm font-semibold text-white transition hover:bg-slate-700"
               >
                 Logout
               </button>
@@ -194,18 +200,18 @@ export default async function BuyerDashboard() {
         </div>
       </header>
 
-      <div className="mx-auto max-w-7xl px-6 py-10">
+      <div className="mx-auto max-w-7xl px-4 py-7 sm:px-6 sm:py-10">
         {/* WELCOME SECTION */}
-        <section className="rounded-2xl bg-[#101d35] p-8 text-white sm:p-10">
+        <section className="rounded-2xl bg-[#101d35] p-6 text-white sm:p-10">
           <p className="text-sm font-semibold uppercase tracking-widest text-blue-300">
             Buyer Dashboard
           </p>
 
-          <h1 className="mt-4 text-3xl font-bold sm:text-4xl">
+          <h1 className="mt-4 text-2xl font-bold sm:text-4xl">
             Welcome back, {profile.full_name || "Buyer"}!
           </h1>
 
-          <p className="mt-4 max-w-xl leading-7 text-slate-300">
+          <p className="mt-4 max-w-xl text-sm leading-7 text-slate-300 sm:text-base">
             Discover residential projects, explore available homes
             and find the perfect property for your future.
           </p>
@@ -220,8 +226,8 @@ export default async function BuyerDashboard() {
         </section>
 
         {/* BUYER STATISTICS */}
-        <section className="mt-8 grid gap-5 sm:grid-cols-3">
-          <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+        <section className="mt-8 grid gap-4 sm:grid-cols-3 sm:gap-5">
+          <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
             <div className="flex items-center gap-3">
               <div className="rounded-xl bg-blue-50 p-3 text-blue-700">
                 <Building2 size={22} />
@@ -237,7 +243,7 @@ export default async function BuyerDashboard() {
             </p>
           </div>
 
-          <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+          <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
             <div className="flex items-center gap-3">
               <div className="rounded-xl bg-emerald-50 p-3 text-emerald-700">
                 <CheckCircle2 size={22} />
@@ -253,7 +259,7 @@ export default async function BuyerDashboard() {
             </p>
           </div>
 
-          <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+          <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
             <div className="flex items-center gap-3">
               <div className="rounded-xl bg-amber-50 p-3 text-amber-700">
                 <Clock3 size={22} />
@@ -275,7 +281,7 @@ export default async function BuyerDashboard() {
         </section>
 
         {/* PROJECT LIST */}
-        <section id="projects" className="mt-12">
+        <section id="projects" className="mt-10 sm:mt-12">
           <div className="mb-6 flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
             <div>
               <h2 className="text-2xl font-bold text-slate-950">
@@ -293,7 +299,7 @@ export default async function BuyerDashboard() {
           </div>
 
           {projectList.length === 0 ? (
-            <div className="rounded-xl border border-dashed border-slate-300 bg-white p-12 text-center">
+            <div className="rounded-xl border border-dashed border-slate-300 bg-white p-8 text-center sm:p-12">
               <Building2
                 size={42}
                 className="mx-auto text-blue-700"
@@ -309,9 +315,9 @@ export default async function BuyerDashboard() {
               </p>
             </div>
           ) : (
-            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {projectList.map((project) => {
-                // Towers for this project
+                // TOWERS FOR THIS PROJECT
                 const projectTowers = towers.filter(
                   (tower) => tower.project_id === project.id
                 );
@@ -320,17 +326,17 @@ export default async function BuyerDashboard() {
                   (tower) => tower.id
                 );
 
-                // Units for this project
+                // UNITS FOR THIS PROJECT
                 const projectUnits = units.filter((unit) =>
                   towerIds.includes(unit.tower_id)
                 );
 
-                // Only available units
+                // AVAILABLE UNITS
                 const availableUnits = projectUnits.filter(
                   (unit) => unit.status === "available"
                 );
 
-                // Calculate starting price from available units
+                // STARTING PRICE
                 const availablePrices = availableUnits
                   .map((unit) => unit.price)
                   .filter(
@@ -365,7 +371,7 @@ export default async function BuyerDashboard() {
                       </div>
                     )}
 
-                    <div className="p-6">
+                    <div className="p-5 sm:p-6">
                       {/* PROJECT NAME */}
                       <h3 className="text-xl font-bold text-slate-950">
                         {project.name}
@@ -389,7 +395,7 @@ export default async function BuyerDashboard() {
                             Starting Price
                           </span>
 
-                          <span className="text-sm font-bold text-slate-900">
+                          <span className="text-right text-sm font-bold text-slate-900">
                             {formatPrice(startingPrice)}
                           </span>
                         </div>
@@ -421,7 +427,7 @@ export default async function BuyerDashboard() {
                             Possession
                           </span>
 
-                          <span className="text-sm font-semibold text-slate-800">
+                          <span className="text-right text-sm font-semibold text-slate-800">
                             {project.possession_date
                               ? new Date(
                                   project.possession_date
@@ -431,7 +437,7 @@ export default async function BuyerDashboard() {
                         </div>
                       </div>
 
-                      {/* VIEW PROJECT */}
+                      {/* VIEW PROJECT BUTTON */}
                       <Link
                         href={`/projects/${project.id}`}
                         className="mt-5 flex w-full items-center justify-center gap-2 rounded-lg bg-blue-700 px-4 py-3 text-sm font-semibold text-white transition hover:bg-blue-800"
@@ -447,8 +453,8 @@ export default async function BuyerDashboard() {
           )}
         </section>
 
-        {/* MY HOLDS LINK */}
-        <section className="mt-10 rounded-2xl border border-blue-100 bg-blue-50 p-6 sm:flex sm:items-center sm:justify-between">
+        {/* MANAGE HOLDS SECTION */}
+        <section className="mt-10 rounded-2xl border border-blue-100 bg-blue-50 p-5 sm:flex sm:items-center sm:justify-between sm:p-6">
           <div>
             <h3 className="text-lg font-bold text-slate-900">
               Manage Your Unit Holds
@@ -461,7 +467,7 @@ export default async function BuyerDashboard() {
 
           <Link
             href="/buyer/holds"
-            className="mt-4 inline-flex items-center gap-2 rounded-lg bg-blue-700 px-5 py-3 text-sm font-semibold text-white hover:bg-blue-800 sm:mt-0"
+            className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-blue-700 px-5 py-3 text-sm font-semibold text-white transition hover:bg-blue-800 sm:mt-0 sm:w-auto"
           >
             View My Holds
             <ArrowRight size={17} />
@@ -469,7 +475,8 @@ export default async function BuyerDashboard() {
         </section>
       </div>
 
-      <footer className="mt-16 border-t border-slate-200 bg-white py-6 text-center text-sm text-slate-500">
+      {/* FOOTER */}
+      <footer className="mt-16 border-t border-slate-200 bg-white px-4 py-6 text-center text-sm text-slate-500">
         © 2026 BuildEstate. All rights reserved.
       </footer>
     </main>
